@@ -204,3 +204,12 @@
   font-size: 14px;
   opacity: 0.85;
 }
+
+send-btn {
+  background: #9333ea;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  color: rgb(15, 1, 1);   
+  cursor: pointer;
+}

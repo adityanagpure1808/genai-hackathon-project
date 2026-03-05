@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 import "./dashboard.css";
 
 function Dashboard() {
+  const navigate = useNavigate();
 
   const [file, setFile] = useState(null);
   const [summary, setSummary] = useState("");
@@ -13,6 +15,15 @@ function Dashboard() {
 
   const handleFileChange = (e) => {
     setFile(e.target.files[0]);
+  };
+
+  const handleLogout = () => {
+    // remove stored auth data
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+
+    // redirect to login page
+    navigate("/login");
   };
 
   // Upload PDF
@@ -105,8 +116,8 @@ function Dashboard() {
 
       {/* Navbar */}
       <nav className="dashboard-navbar">
-        <h2>Ai-powered pdf summarizer</h2>
-        <button className="logout-btn">Logout</button>
+        <h2>AI-Powered PDF Assistant</h2>
+        <button className="logout-btn" onClick={handleLogout}>Logout</button>
       </nav>
 
       <div className="dashboard-main">
@@ -201,7 +212,7 @@ function Dashboard() {
               placeholder="Ask about your document..."
             />
 
-            <button onClick={askQuestion}>
+            <button onClick={askQuestion} className="send-btn">
               Send
             </button>
 
