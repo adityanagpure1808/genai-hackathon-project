@@ -105,7 +105,7 @@ function Dashboard() {
 
       {/* Navbar */}
       <nav className="dashboard-navbar">
-        <h2>SigmaGPT Dashboard</h2>
+        <h2>Ai-powered pdf summarizer</h2>
         <button className="logout-btn">Logout</button>
       </nav>
 
